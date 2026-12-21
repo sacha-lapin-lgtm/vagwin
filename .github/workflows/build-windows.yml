@@ -18,6 +18,15 @@ jobs:
       - name: Publish x86 self-contained
         shell: pwsh
         run: dotnet publish VAGDiagnosticStarter/VAGDiagnosticStarter.csproj -c Release -r win-x86 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=false -o publish
+      - name: Publish WPF graphical app
+        shell: pwsh
+        run: dotnet publish VAGDiagnosticDesktop/VAGDiagnosticDesktop.csproj -c Release -r win-x86 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=false -o publish-gui
+      - name: Upload GUI EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: VAGDiagnosticDesktop-win-x86
+          path: publish-gui/VAGDiagnosticDesktop.exe
+          if-no-files-found: error
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
